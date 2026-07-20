@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Registrarse - MegaStore{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon-circle">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h2>Crear Cuenta Vendedor</h2>
+            <p>Regístrate para publicar tu catálogo y recibir pedidos en tu WhatsApp.</p>
+        </div>
+
+        <form action="{{ url_for('auth.register') }}" method="POST" class="auth-form">
+            <!-- Username Input -->
+            <div class="form-group-floating">
+                <label for="username">
+                    <i class="fa-solid fa-user"></i> Nombre de Usuario
+                </label>
+                <input type="text" id="username" name="username" placeholder="Elige un nombre de usuario" required autocomplete="username">
+            </div>
+
+            <!-- WhatsApp Number Input -->
+            <div class="form-group-floating">
+                <label for="whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Número de WhatsApp
+                </label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej: 573001234567" required autocomplete="tel">
+                <small class="form-help-text">Código de país y número sin espacios ni símbolos (ej: 57 para Colombia + número).</small>
+            </div>
+
+            <!-- Password Input -->
+            <div class="form-group-floating">
+                <label for="password">
+                    <i class="fa-solid fa-key"></i> Contraseña
+                </label>
+                <input type="password" id="password" name="password" placeholder="Crea una contraseña segura" required autocomplete="new-password">
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="auth-btn-primary">
+                Registrarse <i class="fa-solid fa-user-plus"></i>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>¿Ya tienes una cuenta? <a href="{{ url_for('auth.login') }}">Inicia sesión</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

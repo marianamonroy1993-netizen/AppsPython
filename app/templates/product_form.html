@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - MegaStore{% endblock %}
+
+{% block content %}
+<div class="form-wrapper">
+    <div class="form-card">
+        <!-- Navigation Back -->
+        <a href="{{ url_for('main.dashboard') }}" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Volver al Panel
+        </a>
+
+        <div class="form-header">
+            <h2>{{ title }}</h2>
+            <p>Completa la información del producto. Los compradores verán estos detalles en el catálogo principal.</p>
+        </div>
+
+        <form action="" method="POST" enctype="multipart/form-data" class="product-form">
+            <!-- Product Name -->
+            <div class="form-group">
+                <label for="name"><i class="fa-solid fa-tag"></i> Nombre del Producto <span class="required">*</span></label>
+                <input type="text" id="name" name="name" value="{{ product.name if product else '' }}" placeholder="Ej: Zapatillas Deportivas Pro" required>
+            </div>
+
+            <!-- Product Price -->
+            <div class="form-group">
+                <label for="price"><i class="fa-solid fa-dollar-sign"></i> Precio ($) <span class="required">*</span></label>
+                <input type="number" id="price" name="price" value="{{ product.price if product else '' }}" step="0.01" min="0" placeholder="Ej: 49.99" required>
+            </div>
+
+            <!-- Product Description -->
+            <div class="form-group">
+                <label for="description"><i class="fa-solid fa-align-left"></i> Descripción</label>
+                <textarea id="description" name="description" rows="4" placeholder="Describe los detalles, características o tallas de tu producto...">{{ product.description if product else '' }}</textarea>
+            </div>
+
+            <!-- WhatsApp Number Override (Optional) -->
+            <div class="form-group">
+                <label for="whatsapp_override">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp del Producto (Opcional)
+                </label>
+                <input type="tel" id="whatsapp_override" name="whatsapp_override" value="{{ product.whatsapp_number if (product and product.whatsapp_number) else '' }}" placeholder="Ej: 573001234567">
+                <small class="form-help-text">Si se deja vacío, se utilizará el número de WhatsApp de tu perfil vendedor (+{{ current_user.whatsapp_number }}).</small>
+            </div>
+
+            <!-- Product Image -->
+            <div class="form-group">
+                <label for="image"><i class="fa-solid fa-image"></i> Imagen del Producto</label>
+                
+                {% if product and product.image_filename %}
+                    <div class="current-image-preview">
+                        <p>Imagen actual:</p>
+                        <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}" alt="Preview" class="form-preview-img">
+                    </div>
+                {% endif %}
+                
+                <div class="file-upload-wrapper">
+                    <input type="file" id="image" name="image" accept="image/*">
+                    <div class="file-upload-info">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Arrastra o selecciona una nueva imagen</span>
+                        <small>Formatos permitidos: PNG, JPG, JPEG, GIF, WEBP</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions-row">
+                <a href="{{ url_for('main.dashboard') }}" class="btn-cancel">Cancelar</a>
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Producto
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

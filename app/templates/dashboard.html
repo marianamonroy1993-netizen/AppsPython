@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Panel de Vendedor - MegaStore{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="header-info">
+            <h1>Bienvenido, <span class="highlight">{{ current_user.username }}</span></h1>
+            <p>Desde aquí puedes gestionar los productos que muestras en el catálogo público.</p>
+        </div>
+        <div class="header-actions">
+            <a href="{{ url_for('main.new_product') }}" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Agregar Producto
+            </a>
+        </div>
+    </header>
+
+    <!-- Metrics Cards -->
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <div class="metric-icon">
+                <i class="fa-solid fa-box"></i>
+            </div>
+            <div class="metric-content">
+                <h3>{{ products|length }}</h3>
+                <p>Productos Activos</p>
+            </div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-icon whatsapp-color">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="metric-content">
+                <h3>+{{ current_user.whatsapp_number }}</h3>
+                <p>WhatsApp de Contacto</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Management Section -->
+    <section class="products-manage-section">
+        <h2 class="table-title">Mis Productos</h2>
+        
+        {% if products %}
+            <div class="table-container">
+                <table class="management-table">
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Descripción</th>
+                            <th>WhatsApp Modificado</th>
+                            <th class="text-right">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                            <tr>
+                                <td>
+                                    {% if product.image_filename %}
+                                        <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}" alt="{{ product.name }}" class="table-product-img">
+                                    {% else %}
+                                        <div class="table-product-placeholder">
+                                            <i class="fa-solid fa-image"></i>
+                                        </div>
+                                    {% endif %}
+                                </td>
+                                <td class="font-semibold">{{ product.name }}</td>
+                                <td class="price-col">${{ "{:,.2f}".format(product.price) }}</td>
+                                <td class="desc-col">{{ product.description|truncate(80) if product.description else 'Sin descripción' }}</td>
+                                <td>
+                                    {% if product.whatsapp_number %}
+                                        <span class="badge badge-whatsapp">
+                                            <i class="fa-brands fa-whatsapp"></i> +{{ product.whatsapp_number }}
+                                        </span>
+                                    {% else %}
+                                        <span class="badge badge-default">Defecto</span>
+                                    {% endif %}
+                                </td>
+                                <td class="actions-col text-right">
+                                    <div class="action-buttons-group">
+                                        <a href="{{ url_for('main.edit_product', id=product.id) }}" class="btn-action-edit" title="Editar Producto">
+                                            <i class="fa-solid fa-pen-to-square"></i> Editar
+                                        </a>
+                                        <form action="{{ url_for('main.delete_product', id=product.id) }}" method="POST" class="inline-form" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este producto? Esta acción no se puede deshacer.');">
+                                            <button type="submit" class="btn-action-delete" title="Eliminar Producto">
+                                                <i class="fa-solid fa-trash-can"></i> Eliminar
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-dashboard">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3>No has subido ningún producto todavía</h3>
+                <p>Publica tu primer producto para empezar a recibir ofertas en WhatsApp.</p>
+                <a href="{{ url_for('main.new_product') }}" class="btn-primary">
+                    <i class="fa-solid fa-plus"></i> Publicar Mi Primer Producto
+                </a>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

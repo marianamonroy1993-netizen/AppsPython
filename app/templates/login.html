@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sesión - MegaStore{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon-circle">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2>Iniciar Sesión</h2>
+            <p>Accede a tu panel para gestionar tus productos y ventas.</p>
+        </div>
+
+        <form action="{{ url_for('auth.login') }}" method="POST" class="auth-form">
+            <!-- Username Input -->
+            <div class="form-group-floating">
+                <label for="username">
+                    <i class="fa-solid fa-user"></i> Nombre de Usuario
+                </label>
+                <input type="text" id="username" name="username" placeholder="Ingresa tu usuario" required autocomplete="username">
+            </div>
+
+            <!-- Password Input -->
+            <div class="form-group-floating">
+                <label for="password">
+                    <i class="fa-solid fa-key"></i> Contraseña
+                </label>
+                <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required autocomplete="current-password">
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="auth-btn-primary">
+                Ingresar <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>¿Aún no tienes cuenta? <a href="{{ url_for('auth.register') }}">Regístrate aquí</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

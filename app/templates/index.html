@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de Productos - MegaStore{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Descubre Productos Exclusivos</h1>
+        <p class="hero-subtitle">Encuentra lo que buscas y contacta al vendedor de inmediato por WhatsApp.</p>
+        
+        <!-- Search Bar -->
+        <div class="search-container">
+            <form action="{{ url_for('main.index') }}" method="GET" class="search-form">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" name="search" placeholder="Buscar productos por nombre..." value="{{ search_query }}" aria-label="Search">
+                {% if search_query %}
+                    <a href="{{ url_for('main.index') }}" class="clear-search-btn" title="Limpiar búsqueda">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </a>
+                {% endif %}
+                <button type="submit" class="search-btn">Buscar</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Catalog Section -->
+<section class="catalog-section">
+    <div class="section-header">
+        <h2 class="section-title">
+            {% if search_query %}
+                Resultados para: <span class="highlight">"{{ search_query }}"</span>
+            {% else %}
+                Nuestros Productos
+            {% endif %}
+        </h2>
+        <p class="section-desc">{{ products|length }} productos disponibles</p>
+    </div>
+
+    {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    <!-- Product Image Container -->
+                    <div class="product-image-wrapper">
+                        {% if product.image_filename %}
+                            <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}" alt="{{ product.name }}" class="product-image" loading="lazy">
+                        {% else %}
+                            <div class="product-image-placeholder">
+                                <i class="fa-solid fa-image"></i>
+                                <span>Sin imagen</span>
+                            </div>
+                        {% endif %}
+                        <div class="product-tag">Vendedor: {{ product.owner.username }}</div>
+                    </div>
+                    
+                    <!-- Product Content -->
+                    <div class="product-card-body">
+                        <h3 class="product-title">{{ product.name }}</h3>
+                        <p class="product-description">{{ product.description or 'Sin descripción disponible.' }}</p>
+                        
+                        <div class="product-footer">
+                            <div class="product-price">${{ "{:,.2f}".format(product.price) }}</div>
+                            <a href="{{ url_for('main.buy_product', id=product.id) }}" target="_blank" class="buy-btn">
+                                <i class="fa-brands fa-whatsapp"></i> Comprar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-catalog">
+            <div class="empty-icon">
+                <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <h3>No se encontraron productos</h3>
+            <p>Intenta realizar otra búsqueda o vuelve más tarde.</p>
+            {% if search_query %}
+                <a href="{{ url_for('main.index') }}" class="btn-primary">Ver Todos los Productos</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
